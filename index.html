@@ -553,6 +553,7 @@ body.has-bar main{padding-top:1.4rem}
 .greet{font-size:clamp(2.2rem,11vw,3rem);line-height:1}
 .bar h2{font-size:clamp(1.5rem,7vw,2.1rem)}
 .timer-big{font-size:clamp(2.6rem,15vw,3.6rem)}
+.timer-big.is-word{font-size:clamp(1.7rem,9vw,2.3rem)}
 .acc-detail{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.55rem 0 0;font-size:.72rem}
 .acc-detail b{font-weight:800}
 .sec-h{margin:1.6rem 0 .7rem}
@@ -579,6 +580,12 @@ body.has-bar main{padding-top:1.4rem}
 .idx{font:700 .6rem var(--mono);letter-spacing:.06em;color:#6b6a68}
 .tag{transform:translate(2px,-1px) rotate(-2deg)}
 
+@keyframes ntpulse{50%{opacity:.4}}
+.skel{min-height:5.4rem;pointer-events:none;animation:ntpulse 1s steps(2) infinite}
+.rescount{margin:.2rem 0 .7rem;font:500 .74rem var(--mono);color:#43413e}
+.netbar{position:fixed;inset:0 0 auto 0;z-index:99;padding:.55rem 1rem;background:var(--yellow);border-bottom:3px solid var(--ink);font:800 .8rem var(--sans);text-align:center}
+.is-low #remainChip{background:var(--red)}
+.is-low #remainChip,.is-low .timer-big{animation:ntpulse 1s steps(2) infinite}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Chat Global: bubble ngikut style web (border tebal + hard shadow). Kuning = pesan sendiri, hitam = admin, biru = tersemat */
@@ -633,7 +640,7 @@ body.has-bar main{padding-top:1.4rem}
 
 <div class="wrap top">
   <div class="brand">
-    <span class="logomark">N</span>
+    <span class="logomark" aria-hidden="true">N</span>
     <span><b>Node<br>Tools</b><small>Tiny tools. <i>Real work.</i></small></span>
   </div>
   <div id="menuWrap" class="menuwrap" hidden>
@@ -659,8 +666,10 @@ body.has-bar main{padding-top:1.4rem}
 
 <main class="wrap">
 
+  <div id="netBar" class="netbar" role="status" hidden>Kamu lagi offline. Daftar tools dari cache, tapi buka tool butuh koneksi.</div>
+  <noscript><p style="padding:2rem;font:800 1rem Arial,sans-serif">Node Tools butuh JavaScript aktif.</p></noscript>
   <section id="screen-splash" class="intro splash" hidden>
-    <span class="logomark">N</span>
+    <span class="logomark" aria-hidden="true">N</span>
     <h1 class="login-title" style="margin:0">Node Tools</h1>
     <p class="login-sub" style="margin:0">Tiny tools. Real work.</p>
   </section>
@@ -677,21 +686,20 @@ body.has-bar main{padding-top:1.4rem}
     <div class="gate">
       <div class="gate-top"><span class="gate-icon" aria-hidden="true"><span class="spinner"></span></span></div>
       <div class="gate-body center">
-        <h2 role="status">Memuat data...</h2>
-        <p style="margin:0">Mohon tunggu sebentar.</p>
+        <h2 role="status">Menyiapkan Node Tools…</h2>
       </div>
     </div>
   </section>
 
   <section id="screen-login" class="login-wrap" hidden>
-    <span class="logomark login-logo">N</span>
+    <span class="logomark login-logo" aria-hidden="true">N</span>
     <h1 class="login-title">Node Tools</h1>
-    <p class="login-sub">Masuk untuk melanjutkan</p>
+    <p class="login-sub">Masuk dulu, yuk</p>
     <button id="loginBtn" class="gate-btn" type="button">
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
       Masuk dengan Google
     </button>
-    <p class="gate-caption">Akses cepat, aman, dan gratis.</p>
+    <p class="gate-caption">Pakai akun Google, dapat akses gratis tiap hari.</p>
   </section>
 
   <section id="screen-error" class="gate-wrap" hidden>
@@ -713,7 +721,7 @@ body.has-bar main{padding-top:1.4rem}
     <section id="panelAdmin" class="stats" hidden>
       <div class="stat"><span class="stat-ic y"><svg class="ic"><use href="#i-user"/></svg></span><span class="stat-label">Total Member</span><b id="stMembers">…</b></div>
       <div class="stat"><span class="stat-ic b"><svg class="ic"><use href="#i-clock"/></svg></span><span class="stat-label">Total Jam Tersisa</span><b id="stHours">…</b></div>
-      <div class="stat"><span class="stat-ic i"><svg class="ic"><use href="#i-cal"/></svg></span><span class="stat-label">Klaim Hari Ini</span><b id="stToday">…</b></div>
+      <div class="stat"><span class="stat-ic i"><svg class="ic"><use href="#i-cal"/></svg></span><span class="stat-label">Aktif Hari Ini</span><b id="stToday">…</b></div>
     </section>
 
     <section id="panelMember" hidden>
@@ -722,8 +730,8 @@ body.has-bar main{padding-top:1.4rem}
           <span id="accLabel">AKSES AKTIF</span>
           <span class="timer-streak"><svg class="ic"><use href="#i-flame"/></svg><b id="memberStreak">0</b><span>hari</span></span>
         </div>
-        <b class="timer-big js-remain">0:00</b>
-        <p class="acc-detail"><span>Gratis <b class="js-remain-free">0:00</b></span><span>Bonus admin <b class="js-remain-bonus">0:00</b></span></p>
+        <b class="timer-big js-remain">--:--</b>
+        <p class="acc-detail"><span>Gratis: <b class="js-remain-free">--:--</b></span><span>Bonus admin: <b class="js-remain-bonus">--:--</b></span></p>
         <p id="freeHint" class="timer-hint"></p>
         <button id="claimBtn" class="timer-claim" type="button" hidden>
           <svg class="ic"><use href="#i-clock"/></svg><span>Mulai Timer Harian</span>
@@ -744,7 +752,7 @@ body.has-bar main{padding-top:1.4rem}
     <section id="panelMember2" hidden>
       <div id="giftBox"></div>
       <p id="giftMsg" class="gate-msg" role="status" aria-live="polite" hidden></p>
-      <p class="wa-line"><a id="waBtnHome" class="link-btn" target="_blank" rel="noopener" href="#">Minta tambahan waktu ke admin (WA)<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+      <p class="wa-line"><a id="waBtnHome" class="link-btn" target="_blank" rel="noopener" href="#">Minta tambahan waktu<svg class="ic"><use href="#i-arrow"/></svg></a></p>
     </section>
   </section>
 
@@ -752,7 +760,7 @@ body.has-bar main{padding-top:1.4rem}
     <div class="bar">
       <button id="backBtn" class="iconbtn" type="button" aria-label="Kembali ke beranda"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
       <h2>Semua Tools</h2>
-      <span id="remainChip" class="chip">Sisa <b class="js-remain">60:00</b></span>
+      <span id="remainChip" class="chip">Sisa <b class="js-remain">--:--</b></span>
     </div>
     <label class="search">
       <svg class="ic"><use href="#i-search"/></svg>
@@ -763,6 +771,7 @@ body.has-bar main{padding-top:1.4rem}
       <button class="fchip" type="button" data-m="fav">Favorit</button>
       <button class="fchip" type="button" data-m="new">Terbaru</button>
     </div>
+    <p id="resCount" class="rescount" aria-live="polite"></p>
     <div id="state" class="state loading" role="status">Memuat tools...</div>
     <section id="grid" class="grid" aria-label="Tools"></section>
   </section>
@@ -771,7 +780,7 @@ body.has-bar main{padding-top:1.4rem}
     <div class="bar">
       <button id="chatBack" class="iconbtn" type="button" aria-label="Kembali ke beranda"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
       <h2>Chat Global</h2>
-      <span class="chip">Hangus 7 hari</span>
+      <span class="chip" style="max-width:11rem;white-space:normal;line-height:1.2;text-align:right">Pesan terhapus otomatis setelah 7 hari</span>
     </div>
     <div id="chatPins" class="chat-pins" hidden></div>
     <div id="chatList" class="chat-list" aria-live="polite"></div>
@@ -794,7 +803,7 @@ body.has-bar main{padding-top:1.4rem}
       <div><small>Format output</small><b id="dtOut"></b></div>
       <div><small>Kategori</small><b id="dtCat"></b></div>
       <div><small>Terakhir diperbarui</small><b id="dtUpd"></b></div>
-      <div><small>Akses</small><b id="dtAccV">Sisa <span class="js-remain">0:00</span></b><b id="dtAdm" hidden>Admin</b></div>
+      <div><small>Akses</small><b id="dtAccV">Sisa <span class="js-remain">--:--</span></b><b id="dtAdm" hidden>Admin</b></div>
     </div>
     <h3 class="pf-h">Cara pakai</h3>
     <ol id="dtSteps" class="steps"></ol>
@@ -817,7 +826,6 @@ body.has-bar main{padding-top:1.4rem}
     <div>
       <button id="pfGuide" class="row" type="button"><svg class="ic"><use href="#i-info"/></svg>Lihat panduan awal</button>
       <button id="pfClear" class="row" type="button"><svg class="ic"><use href="#i-close"/></svg>Hapus riwayat</button>
-      <a id="pfHelp" class="row" target="_blank" rel="noopener" href="#"><svg class="ic"><use href="#i-chat"/></svg>Bantuan lewat WhatsApp</a>
     </div>
     <button id="pfOut" class="act" type="button" style="margin-top:1.5rem"><svg class="ic"><use href="#i-arrow"/></svg><span>Keluar</span></button>
   </section>
@@ -830,7 +838,7 @@ body.has-bar main{padding-top:1.4rem}
     <div class="stats">
       <div class="stat"><span class="stat-ic y"><svg class="ic"><use href="#i-user"/></svg></span><span class="stat-label">Total Member</span><b id="dMembers">…</b></div>
       <div class="stat"><span class="stat-ic b"><svg class="ic"><use href="#i-clock"/></svg></span><span class="stat-label">Total Jam Tersisa</span><b id="dHours">…</b></div>
-      <div class="stat"><span class="stat-ic i"><svg class="ic"><use href="#i-cal"/></svg></span><span class="stat-label">Klaim Hari Ini</span><b id="dToday">…</b></div>
+      <div class="stat"><span class="stat-ic i"><svg class="ic"><use href="#i-cal"/></svg></span><span class="stat-label">Aktif Hari Ini</span><b id="dToday">…</b></div>
     </div>
     <button id="dAdd" class="act y" type="button"><svg class="ic"><use href="#i-plus"/></svg><span>Tambah Waktu ke Member</span><svg class="ic"><use href="#i-arrow"/></svg></button>
     <div class="bar">
@@ -886,6 +894,8 @@ body.has-bar main{padding-top:1.4rem}
 <script>
 (() => {
   'use strict';
+  const BASE_TITLE = document.title;
+  let lowWarned = false;
   const grid = document.getElementById('grid');
   const stateEl = document.getElementById('state');
   const input = document.getElementById('q');
@@ -976,6 +986,7 @@ body.has-bar main{padding-top:1.4rem}
       t.node.hidden = !ok;
       if (ok) shown++;
     }
+    document.getElementById('resCount').textContent = shown + ' dari ' + tools.length + ' tools';
     if (shown) stateEl.hidden = true;
     else if (mode === 'fav' && !terms.length) setEmpty('Belum ada favorit', 'Tap bintang pada tool yang sering kamu pakai.', 'Lihat semua tools', () => pickMode('all'));
     else if (terms.length) setEmpty('Nggak ketemu', 'Nggak ada tool yang cocok dengan "' + input.value.trim() + '".', 'Hapus pencarian', () => { input.value = ''; filter(); input.focus(); });
@@ -986,10 +997,15 @@ body.has-bar main{padding-top:1.4rem}
     if (loaded) return;
     loaded = true;
     setState('loading', 'Memuat tools...');
+    grid.replaceChildren(...[0, 1, 2, 3].map(() => el('div', 'card skel')));
     try {
-      const res = await fetch('data.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
+      let data;
+      try {
+        const res = await fetch('data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+        if (data && Array.isArray(data.tools)) store.set('nt_cache', data);
+      } catch (e) { data = store.get('nt_cache', null); if (!data) throw e; }
       if (!data || !Array.isArray(data.tools)) throw new Error('data.json harus berbentuk {"tools": [...]}');
 
       const N = data.tools.length, cats = [];
@@ -1016,8 +1032,8 @@ body.has-bar main{padding-top:1.4rem}
         return [o];
       });
 
-      if (!tools.length) return setState('empty', 'Belum ada tools.');
-      grid.append(...tools.map(t => t.node));
+      if (!tools.length) { grid.replaceChildren(); return setState('empty', 'Belum ada tools.'); }
+      grid.replaceChildren(...tools.map(t => t.node));
       tools.forEach(paintFav);
       const seen = new Map(), first = document.querySelector('.fchip[data-m="all"]');
       tools.forEach(t => { if (t.cat && !seen.has(t.cat)) seen.set(t.cat, t.catL); });
@@ -1026,6 +1042,7 @@ body.has-bar main{padding-top:1.4rem}
       paintRecent();
     } catch (err) {
       console.error('[Node Tools]', err);
+      grid.replaceChildren();
       setState('error', 'Gagal memuat tools.');
       loaded = false;
     }
@@ -1084,13 +1101,13 @@ body.has-bar main{padding-top:1.4rem}
     navChat.classList.toggle('active', name === 'chat');
     closeMenu();
   }
-  function go(v) { view = v; window.scrollTo(0, 0); render(); }
-  function stopCountdown() { clearInterval(countdownTimer); countdownTimer = null; }
+  function go(v, pop) { if (!pop && v !== view) history.pushState({ v }, ''); view = v; window.scrollTo(0, 0); render(); }
+  function stopCountdown() { clearInterval(countdownTimer); countdownTimer = null; document.title = BASE_TITLE; document.body.classList.remove('is-low'); lowWarned = false; }
 
   const pad = n => String(n).padStart(2, '0');
   function fmt(ms) {
     const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60);
-    return (h ? h + ':' + pad(m) : m) + ':' + pad(t % 60);
+    return h + ':' + pad(m) + ':' + pad(t % 60);
   }
 
   // Gerbang akses: admin selalu lolos; member cuma lolos kalau timer gratis/bonus MASIH nyala di jam sekarang.
@@ -1116,9 +1133,19 @@ body.has-bar main{padding-top:1.4rem}
       const freeRemain = currentAuth.freeUntil - now;
       const bonusRemain = currentAuth.bonusUntil - now;
       const totalRemain = Math.max(freeRemain, bonusRemain);
-      totalNodes.forEach(n => { n.textContent = fmt(Math.max(0, totalRemain)); });
-      freeNodes.forEach(n => { n.textContent = fmt(Math.max(0, freeRemain)); });
-      bonusNodes.forEach(n => { n.textContent = fmt(Math.max(0, bonusRemain)); });
+      const low = !currentAuth.isAdmin && totalRemain > 0 && totalRemain <= 300000;
+      document.body.classList.toggle('is-low', low);
+      document.title = !currentAuth.isAdmin && totalRemain > 0 ? fmt(totalRemain) + ' · Node Tools' : BASE_TITLE;
+      if (low && !lowWarned) { try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {} }
+      lowWarned = low;
+      const zeroWord = currentAuth.claimedToday ? 'Habis' : 'Belum aktif';
+      totalNodes.forEach(n => {
+        const word = totalRemain <= 0 && n.classList.contains('timer-big');
+        n.classList.toggle('is-word', word);
+        n.textContent = word ? zeroWord : fmt(Math.max(0, totalRemain));
+      });
+      freeNodes.forEach(n => { n.textContent = freeRemain > 0 ? fmt(freeRemain) : (currentAuth.claimedToday ? 'habis' : 'belum dimulai'); });
+      bonusNodes.forEach(n => { n.textContent = bonusRemain > 0 ? fmt(bonusRemain) : 'tidak ada'; });
       if (!currentAuth.isAdmin) {
         paintFreeHint(freeRemain);
         paintGo();
@@ -1269,10 +1296,8 @@ body.has-bar main{padding-top:1.4rem}
     const href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
     const a = $('waBtnHome');
     if (a) a.href = href;
-    const h = $('pfHelp');
-    if (h) h.href = href;
     const mh = $('menuHelp');
-    if (mh) mh.href = href;
+    if (mh) mh.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Halo Admin Node Tools, saya butuh bantuan.\nEmail: ' + currentAuth.email);
   }
 
   function render() {
@@ -1455,7 +1480,18 @@ body.has-bar main{padding-top:1.4rem}
   });
   $('adminFind').addEventListener('click', () => { adminEmailInput.focus(); adminEmailInput.select(); renderAdminUserList(); });
   document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeMenu(); if (document.activeElement === input && input.value) { input.value = ''; if (tools.length) filter(); } }
+    else if (e.key === '/' && view === 'tools' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+  // Tombol Back HP/browser: balik ke layar sebelumnya di dalam app, bukan keluar dari web
+  history.replaceState({ v: view }, '');
+  window.addEventListener('popstate', e => go((e.state && e.state.v) || 'home', true));
+  // Banner offline + auto coba muat ulang tools pas koneksi balik
+  const netBar = $('netBar'), netSync = () => { netBar.hidden = navigator.onLine; };
+  window.addEventListener('offline', netSync);
+  window.addEventListener('online', () => { netSync(); if (!tools.length && currentAuth) { loaded = false; load(); } });
+  netSync();
   $('menuDash').addEventListener('click', () => go('admin'));
   $('dashBtn').addEventListener('click', () => go('admin'));
   $('adBack').addEventListener('click', () => go('home'));
