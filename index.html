@@ -2,11 +2,11 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Node Tools — Tiny tools. Real work.</title>
 <meta name="description" content="Tiny tools. Real work.">
-<meta name="theme-color" content="#17181d" id="themeColorMeta">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f6f8f7" id="themeColorMeta">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&display=swap">
@@ -306,7 +306,7 @@ button,input,a{-webkit-tap-highlight-color:transparent}
 /* header & drawer */
 .top{display:flex;justify-content:flex-end;padding-top:20px;height:0;position:relative;z-index:6}
 .brand{display:none}
-.menu{position:fixed;inset:0 0 0 auto;z-index:50;width:min(300px,84vw);display:flex;flex-direction:column;background:var(--card);border-radius:24px 0 0 24px;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+.menu{position:fixed;inset:0 0 0 auto;z-index:50;width:min(300px,84vw);display:flex;flex-direction:column;background:var(--card);border-radius:24px 0 0 24px;box-shadow:0 0 0 100vmax rgba(38,70,83,.4)}
 .menu-head{position:relative;padding:24px 20px 18px;border-bottom:1px solid var(--line)}
 .menu-head .modal-x{position:absolute;top:16px;right:16px;background:var(--tile)}
 .menu-avatar{display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--tile);color:var(--yellow);border-radius:14px}
@@ -317,7 +317,7 @@ button,input,a{-webkit-tap-highlight-color:transparent}
 .menu-foot span{display:block;font-weight:500;font-size:.75rem;color:var(--mut)}
 
 /* bottom nav */
-.bottomnav{position:fixed;inset:auto 0 0;z-index:30;display:flex;background:#1e2027;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bottomnav{position:fixed;inset:auto 0 0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:13px 0 12px;background:none;border:0;color:var(--mut);font:700 .7rem var(--sans);cursor:pointer}
 .bottomnav button.active{color:var(--yellow)}
 
@@ -373,7 +373,7 @@ button,input,a{-webkit-tap-highlight-color:transparent}
 .bar h2{flex:1;margin:0;font-size:1.35rem}
 #screen-detail .bar h2,#screen-admin>.bar:first-child h2{font-size:.95rem;font-stretch:100%}
 .chip{padding:10px 16px;border:1px solid var(--edge);border-radius:99px;font-size:.75rem;font-weight:700}
-.search{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:0 16px;background:#1e2027;border:1px solid var(--edge);border-radius:16px}
+.search{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:0 16px;background:var(--card);border:1px solid var(--edge);border-radius:16px}
 .search:focus-within{border-color:var(--yellow)}
 .search input{flex:1;min-width:0;padding:14px 0;border:0;outline:0;background:none;color:inherit;font:500 .9rem var(--sans)}
 .search.sm input{padding:10px 0}
@@ -482,13 +482,13 @@ button,input,a{-webkit-tap-highlight-color:transparent}
 
 /* admin sheet */
 dialog#adminPanel{width:min(560px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;padding:0;overflow:auto;background:var(--card);color:var(--ink);border:0;border-radius:26px 26px 0 0}
-dialog#adminPanel::backdrop{background:rgba(8,9,12,.75)}
+dialog#adminPanel::backdrop{background:rgba(38,70,83,.45)}
 .admin-top{display:flex;align-items:center;justify-content:space-between;padding:20px 18px 0}
 .admin-top h2{margin:0;font-size:1.25rem}
 .admin-top .modal-x{background:var(--tile)}
 .admin-body{padding:16px 18px 22px}
 dialog#adminPanel label{display:block;margin-bottom:14px;font-weight:700}
-dialog#adminPanel input{display:block;width:100%;margin-top:6px;padding:14px 16px;background:#1e2027;color:var(--ink);border:1px solid var(--edge);border-radius:16px;font:500 .9rem var(--sans)}
+dialog#adminPanel input{display:block;width:100%;margin-top:6px;padding:14px 16px;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:16px;font:500 .9rem var(--sans)}
 .mrow{display:flex;gap:10px;align-items:center;margin-bottom:10px}
 dialog#adminPanel .mrow input{flex:1;min-width:0;margin:0}
 .mrow .iconbtn{background:var(--tile)}
@@ -523,12 +523,129 @@ dialog#adminPanel .mrow input{flex:1;min-width:0;margin:0}
 .msg-pinbtn.on{opacity:1}
 .msg-pinbtn.on .ic{fill:currentColor}
 .chat-form{position:sticky;bottom:calc(4.4rem + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:10px;padding:10px 0;background:var(--bg)}
-.chat-form input{flex:1;min-width:0;padding:14px 16px;background:#1e2027;color:var(--ink);border:1px solid var(--edge);border-radius:16px;font:500 .9rem var(--sans);outline:0}
+.chat-form input{flex:1;min-width:0;padding:14px 16px;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:16px;font:500 .9rem var(--sans);outline:0}
 .chat-form input:focus{border-color:var(--yellow)}
 .chat-form .iconbtn{width:48px;height:auto}
 
 .no-top .top{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+:root{color-scheme:light;--ink:#264653;--bg:#f6f8f7;--card:#fff;--tile:#e6f2ef;--line:#dfe7e4;--edge:#c5d2ce;--mut:#5a7078;--teal:#21867a;--yellow:#e9c46a;--orange:#f4a261;--sienna:#e76f51;--blue:#21867a;--green:#21867a;--red:#bd4b32;--on:#264653;--nav:66px}
+.search,.chat-form input{background:var(--card)}
+.bottomnav{background:var(--card);height:calc(var(--nav) + env(safe-area-inset-bottom,0px))}
+.bottomnav button{justify-content:center;gap:3px;padding:0}
+.bottomnav .ic{width:56px;height:30px;padding:4px 0;border-radius:99px}
+.bottomnav button.active{color:#fff}
+.bottomnav button.active .ic{background:var(--teal)}
+.chat-form{position:fixed;left:0;right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));z-index:31;width:min(560px,100%);margin:0 auto;padding:10px 18px;background:var(--bg);border-top:1px solid var(--line)}
+.chat-form .iconbtn{background:var(--yellow);color:var(--on)}
+.chat-list{padding-bottom:56px}
+.chat-pin{background:var(--teal);border:0}
+.chat-pin b,.chat-pin>.ic{color:var(--yellow)}
+.msg.adm:not(.me){background:var(--teal);border:0}
+.menu-avatar{background:var(--teal);color:#fff}
+
+.greet{margin-bottom:16px;font-size:1.5rem}
+.timer-card{padding:22px;background:var(--teal);color:#fff;border-radius:28px}
+.timer-card-head,.timer-hint{color:#fff}
+.timer-streak{padding:5px 12px;background:var(--yellow);color:var(--on);border-radius:99px}
+.timer-big{margin-top:8px;font-size:clamp(2.6rem,13vw,4rem);line-height:1.05}
+.timer-big.is-word{font-size:clamp(1.9rem,9.5vw,2.6rem)}
+.acc-detail>span,.acc-detail>span+span{background:rgba(18,52,58,.32);color:#fff}
+.timer-claim{min-height:60px;font-size:1.05rem}
+.is-low .timer-big{color:var(--yellow)}
+.streak-row{display:grid;grid-template-columns:repeat(7,1fr);row-gap:14px;margin-top:18px;text-align:center}
+.streak-row:empty{display:none}
+.streak-row span{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.74rem}
+.streak-row i{width:14px;height:14px;margin-bottom:2px;border:2px solid rgba(255,255,255,.55);border-radius:3px;transform:rotate(45deg)}
+.streak-row .on i{background:var(--yellow);border-color:var(--yellow)}
+.streak-row small{opacity:.7}
+
+.sec-h h3{font-size:1.15rem;font-stretch:115%}
+#recent{display:flex;gap:10px;overflow-x:auto}
+.row.rc{flex:0 0 164px;flex-direction:column;align-items:flex-start;gap:20px;padding:14px 12px;background:var(--yellow);color:var(--on);border-radius:22px;font-size:.86rem;font-weight:800;font-stretch:76%}
+.row.rc:nth-child(2){background:var(--teal);color:#fff}
+.row.rc:nth-child(3){background:var(--tile);color:#fff}
+.row.rc::after{content:none}
+.rc>.ic{display:none}
+.rc .thumb{background:var(--on)}
+.rc span{flex:none;max-width:100%}
+#allBtn{padding:20px 18px;border:2px solid var(--teal);border-radius:22px;font-size:1.1rem;font-weight:800;font-stretch:115%}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .card{position:relative;flex-direction:column;align-items:flex-start;gap:14px;padding:14px 12px;background:var(--card);border:0;border-radius:22px}
+.grid .body{flex:none;width:100%}
+.grid .body h2{font-size:.9rem;font-weight:800;font-stretch:78%}
+.grid .body p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+.grid .thumb{width:48px;height:48px;background:var(--yellow)}
+.grid .ph{color:var(--on)}
+.grid .card:nth-child(even) .thumb{background:var(--teal)}
+.grid .card:nth-child(even) .ph{color:#fff}
+.grid .fav{position:absolute;top:8px;right:8px;background:none}
+.grid .card:first-child{grid-column:1/-1;padding:20px;background:var(--teal);color:#fff}
+.grid .card:first-child .thumb{width:66px;height:66px;background:var(--yellow)}
+.grid .card:first-child .ph{color:var(--on);font-size:1.7rem}
+.grid .card:first-child h2{font-size:1.55rem;font-stretch:112%}
+.grid .card:first-child p{color:#fff;font-size:.85rem}
+.grid .card:first-child .fav{top:18px;right:18px;background:rgba(18,52,58,.32);color:#fff}
+
+.dt-hero{padding:22px;background:var(--teal);color:#fff;border-radius:28px}
+.dt-hero .thumb{width:72px;height:72px;background:var(--yellow)}
+.dt-hero .ph{color:var(--on);font-size:1.8rem}
+.dt-hero h2{font-size:1.8rem}
+.steps li::before{display:grid;place-items:center;flex:none;width:26px;height:26px;background:var(--teal);color:#fff;border-radius:9px;font-size:.8rem}
+.stat:nth-child(1){background:var(--teal)}
+.stat:nth-child(2){background:var(--yellow);color:var(--on)}
+.stat:nth-child(-n+2) .stat-label{color:inherit}
+.chart i{background:var(--teal)}
+.chart i:last-child{background:var(--yellow)}
+.ob-art{background:var(--teal);color:var(--yellow)}
+
+.login-brand{font-size:1.05rem;font-weight:800;font-stretch:125%}
+.login-art{position:relative;margin:14px 0 24px;padding:24px 18px;gap:10px;background:var(--teal);border-radius:32px;overflow:hidden}
+.login-art i{height:40px;background:rgba(255,255,255,.14)}
+.login-art i::before{animation:bar .8s cubic-bezier(.2,.8,.2,1) both}
+.login-art::after{content:"";position:absolute;top:22px;bottom:22px;width:3px;background:#fff;border-radius:3px;animation:play 4s linear infinite alternate}
+@keyframes play{from{left:18px}to{left:calc(100% - 21px)}}
+@keyframes bar{from{width:0}}
+#screen-login .login-title{margin:0 0 10px;font-size:clamp(2rem,9.6vw,2.9rem);line-height:1.05}
+.login-title span{color:var(--yellow)}
+.login-sub{color:var(--mut)}
+#loginBtn{min-height:60px;font-size:1.05rem}
+#screen-chat .bar h2{font-size:1.15rem;white-space:nowrap}
+#screen-chat .bar .chip{flex:0 1 auto;min-width:0;font-size:.66rem}
+@media (prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+:focus-visible{outline-color:var(--teal)}
+.iconbtn,.fav,.act,.stat,.chart,.dt-info div,.gate,.state,.msg,.grid .card{border:1px solid var(--line)}
+#pfOut,#dAdd,.chat-form .iconbtn,.grid .fav,.grid .card:first-child,.stat:nth-child(-n+2),.msg.me,.msg.adm:not(.me){border:0}
+.fchip.on,.gift button,.ul-status.active,.stat:nth-child(1){color:#fff}
+.bottomnav button.active{color:var(--teal)}
+.bottomnav button.active .ic{color:#fff}
+.chat-pin{background:var(--yellow)}
+.chat-pin b,.chat-pin>.ic{color:var(--ink)}
+.msg.me{background:var(--teal);color:#fff}
+.msg.adm:not(.me){background:var(--ink);color:#fff}
+.row.rc:nth-child(2){background:var(--orange);color:var(--ink)}
+.row.rc:nth-child(3){background:#bfe3dd;color:var(--ink)}
+.grid .card:nth-child(4n+3) .thumb{background:var(--orange)}
+.grid .card:nth-child(4n+4) .thumb{background:var(--sienna)}
+.tag,.ul-streak{color:#a8452e}
+.grid .card:first-child .tag,.dt-hero .tag{color:#fff}
+.act>.ic:first-child,.gate-icon{color:var(--teal)}
+.fav.on .ic,.iconbtn.on .ic{stroke:#9a7410}
+.search:focus-within,.chat-form input:focus{border-color:var(--teal)}
+.state.loading::before,.spinner{border-top-color:var(--teal)}
+.dots i.on{background:var(--teal)}
+.timer-card .gate-msg{background:#fff}
+#accLabel{display:inline-block;text-transform:lowercase}
+#accLabel::first-letter{text-transform:uppercase}
+.ob-art{color:#fff}
+.login-art{background:var(--tile)}
+.login-art i{background:#fff}
+.login-art::after{background:var(--ink)}
+.login-title span{color:inherit}
+.chart i:last-child{background:var(--sienna)}
 </style>
 </head>
 <body>
@@ -608,9 +725,10 @@ dialog#adminPanel .mrow input{flex:1;min-width:0;margin:0}
   </section>
 
   <section id="screen-login" class="login-wrap" hidden>
-    <div class="login-art" aria-hidden="true"><i style="--a:0%;--w:62%;--b:var(--blue)"></i><i style="--a:24%;--w:53%;--b:var(--yellow)"></i><i style="--a:10%;--w:43%;--b:var(--green)"></i><i style="--a:40%;--w:34%;--b:var(--red)"></i></div>
-    <h1 class="login-title">Node Tools</h1>
-    <p class="login-sub">Masuk dulu, yuk</p>
+    <b class="login-brand">Node Tools</b>
+    <div class="login-art" aria-hidden="true"><i style="--a:0%;--w:62%;--b:#2a9d8f"></i><i style="--a:24%;--w:53%;--b:#e9c46a"></i><i style="--a:10%;--w:43%;--b:#f4a261"></i><i style="--a:40%;--w:52%;--b:#e76f51"></i></div>
+    <h1 class="login-title">Tool editing,<br><span>gratis<br>tiap hari.</span></h1>
+    <p class="login-sub">Tiny tools. Real work.</p>
     <button id="loginBtn" class="gate-btn" type="button">
       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>
       Masuk dengan Google
@@ -649,6 +767,7 @@ dialog#adminPanel .mrow input{flex:1;min-width:0;margin:0}
         <b class="timer-big js-remain">--:--</b>
         <p class="acc-detail"><span>Gratis: <b class="js-remain-free">--:--</b></span><span>Bonus admin: <b class="js-remain-bonus">--:--</b></span></p>
         <p id="freeHint" class="timer-hint"></p>
+        <div id="streakRow" class="streak-row"></div>
         <button id="claimBtn" class="timer-claim" type="button" hidden>
           <svg class="ic"><use href="#i-clock"/></svg><span>Mulai Timer Harian</span>
         </button>
@@ -735,6 +854,7 @@ dialog#adminPanel .mrow input{flex:1;min-width:0;margin:0}
     <div id="pfStreak" class="timer-card">
       <div class="timer-card-head"><span>Streak harian</span><span class="timer-streak"><svg class="ic"><use href="#i-flame"/></svg><b id="pfDays">0</b><span>hari</span></span></div>
       <p id="pfNext" class="timer-hint" style="margin:0"></p>
+      <div id="pfRow" class="streak-row"></div>
     </div>
     <h3 class="pf-h">Riwayat pemakaian</h3>
     <div id="pfHist"></div>
@@ -1554,6 +1674,27 @@ dialog#adminPanel .mrow input{flex:1;min-width:0;margin:0}
     render();
   };
   render();
+})();
+</script>
+<script id="nt-ui">
+// Tampilan saja: menggambar deretan streak dari angka yang sudah ditulis aplikasi
+(() => {
+  const draw = (srcId, outId, len) => {
+    const src = document.getElementById(srcId), out = document.getElementById(outId);
+    new MutationObserver(() => {
+      const hours = window.ntHoursForStreak;
+      if (!hours) return;
+      const s = Number(src.textContent) || 0, start = s ? Math.floor((s - 1) / len) * len + 1 : 1;
+      out.replaceChildren(...Array.from({ length: len }, (_, i) => {
+        const day = start + i, cell = document.createElement('span');
+        if (day <= s) cell.className = 'on';
+        cell.innerHTML = '<i></i><b>' + hours(day) + 'j</b><small>' + day + '</small>';
+        return cell;
+      }));
+    }).observe(src, { childList: true });
+  };
+  draw('memberStreak', 'streakRow', 7);
+  draw('pfDays', 'pfRow', 14);
 })();
 </script>
 </body>
